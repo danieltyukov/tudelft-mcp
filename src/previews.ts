@@ -9,7 +9,8 @@ export interface Preview<T> {
   accountId: string;
 }
 
-const TTL_MS = 5 * 60_000;
+/** How long a preview can be confirmed after it was prepared. */
+export const PREVIEW_TTL_MS = 5 * 60_000;
 const MAX = 50;
 
 /**
@@ -27,7 +28,7 @@ export class PreviewStore {
       token: randomBytes(24).toString('base64url'),
       kind,
       payload,
-      expiresAt: Date.now() + TTL_MS,
+      expiresAt: Date.now() + PREVIEW_TTL_MS,
       accountId,
     };
     this.previews.set(preview.token, preview as Preview<unknown>);
